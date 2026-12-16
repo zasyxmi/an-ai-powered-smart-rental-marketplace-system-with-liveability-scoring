@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="Development room placeholder, not a listing photograph">
+<rect width="960" height="640" fill="#dbeafe"/>
+<rect x="170" y="110" width="620" height="300" rx="24" fill="white" stroke="#64748b" stroke-width="4"/>
+<path d="M260 340V210H380V340M430 340V170H550V340M600 340V230H700V340" fill="none" stroke="#64748b" stroke-width="12"/>
+<text x="480" y="478" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" fill="#0f172a">ROOM</text>
+<text x="480" y="526" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#334155">DEVELOPMENT PLACEHOLDER</text>
+<text x="480" y="568" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#475569">Illustration only - not a photograph of the rental listing</text>
+</svg>

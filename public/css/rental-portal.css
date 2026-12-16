@@ -1,0 +1,179 @@
+.rental-portal .page-shell { max-width: 1240px; }
+.landlord-workspace.rental-portal .page-shell { max-width: 1440px; }
+.rental-portal .portal-main { padding-block-start: 1.75rem !important; }
+
+.rental-portal .form-select { min-height: 44px; }
+.rental-portal .profile-avatar { color: var(--sr-primary); background: var(--sr-tint); }
+.rental-portal .profile-settings .form-control[readonly] { background: var(--sr-paper); color: var(--sr-muted); }
+
+.rental-portal .empty-state {
+    padding: clamp(1.15rem, 3vw, 1.85rem);
+    border-color: var(--sr-border-strong);
+    background: var(--sr-paper);
+}
+.rental-portal :is(.slot-summary, .landlord-form-section, .landlord-form-actions) { border-color: var(--sr-border); }
+.rental-portal :is(.property-cover, .landlord-form-actions) { background-color: var(--sr-tint); }
+.rental-portal .landlord-menu-link,
+.rental-portal .tenant-nav-link {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--sr-muted);
+}
+.rental-portal :is(.tenant-nav-link, .landlord-menu-link) .admin-icon { flex: 0 0 18px; width: 18px; height: 18px; }
+.rental-portal :is(.tenant-nav-link, .landlord-menu-link):hover { background: var(--sr-paper); color: var(--sr-primary); }
+.rental-portal :is(.tenant-nav-link, .landlord-menu-link).is-active { background: var(--sr-tint); color: var(--sr-primary); }
+.rental-portal .landlord-menu-link.has-new { background: #ffe7e5; color: var(--sr-danger-ink); }
+.rental-portal .landlord-menu-link .badge { margin-inline-start: auto; }
+.rental-portal .tenant-nav { padding: .45rem; gap: .35rem; }
+.rental-portal .tenant-nav-link { min-height: 44px; justify-content: center; }
+.rental-portal .landlord-sidebar .offcanvas-body { padding: .85rem; }
+.rental-portal .landlord-sidebar .eyebrow { margin: .55rem 0 .5rem; }
+.rental-portal .landlord-main > nav[aria-label="Breadcrumb"] { color: var(--sr-muted); }
+
+.portal-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 220px;
+    margin-bottom: 1.35rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: linear-gradient(115deg, var(--sr-deep), var(--sr-teal));
+    box-shadow: 0 12px 24px #1a535c29;
+    color: #fff;
+}
+.portal-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 44%;
+    z-index: -1;
+    background-image: linear-gradient(90deg, #1a535c 0%, #1a535c79 55%, #123c4320 100%), url("../images/brand/homepage.jpg");
+    background-position: center, right center;
+    background-size: cover, 225% auto;
+    mask-image: linear-gradient(to right, transparent, black 28%);
+    background-repeat: no-repeat;
+}
+.portal-hero-landlord::after { background-position: center, left center; }
+.portal-hero-content { width: min(100%, 40rem); overflow-wrap: anywhere; }
+.portal-hero h1 {
+    max-width: 21ch;
+    margin: 0 0 .65rem;
+    font-size: clamp(1.95rem, 3.4vw, 3rem);
+    font-weight: 760;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+}
+.portal-hero-content p { max-width: 40ch; margin: 0; color: var(--sr-paper); }
+.portal-hero-action { margin-top: 1.1rem; background: var(--sr-turquoise); color: var(--sr-deep); }
+.portal-hero-action:hover { background: var(--sr-tint); color: var(--sr-primary-dark); }
+.portal-hero-action span { margin-inline-start: .35rem; }
+.rental-portal .portal-hero :focus-visible { outline-color: white; }
+
+.portal-metrics { display: grid; gap: .9rem; margin-bottom: 1.35rem; }
+.portal-metrics-tenant { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.portal-metrics-landlord { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.portal-metric {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--sr-border);
+    border-radius: .95rem;
+    background: #fff;
+    color: var(--sr-ink);
+    box-shadow: var(--sr-shadow);
+    text-decoration: none;
+}
+.portal-metric:hover { border-color: var(--sr-border-strong); color: var(--sr-primary); }
+.portal-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.4rem;
+    height: 2.4rem;
+    border-radius: .75rem;
+    background: var(--sr-tint);
+    color: var(--sr-primary);
+}
+.portal-metric-text { display: grid; gap: .16rem; min-width: 0; }
+.portal-metric-label { color: var(--sr-muted); font-size: .8rem; font-weight: 650; }
+.portal-metric-value {
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+.portal-metric-arrow { margin-inline-start: auto; color: var(--sr-primary); }
+
+.portal-tenant-grid,
+.portal-landlord-grid { display: grid; gap: 1.25rem; align-items: start; }
+.portal-tenant-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.portal-landlord-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.portal-tenant-grid > *,
+.portal-landlord-grid > * { min-width: 0; }
+.portal-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .55rem 1rem;
+    margin-bottom: 1rem;
+}
+.portal-section-heading a { font-size: .875rem; font-weight: 650; }
+.portal-rental-list { display: grid; gap: .8rem; }
+.rental-portal .tenant-payment { border-top: 3px solid var(--sr-action); }
+.rental-portal .tenant-rent-amount { color: var(--sr-ink); font-variant-numeric: tabular-nums; }
+.portal-current-rental .tenant-rental-card { box-shadow: none; }
+.portal-current-rental .tenant-rental-image { height: clamp(110px, 15vw, 160px); }
+.rental-portal .tenant-rental-image.is-placeholder {
+    padding: .5rem;
+    object-fit: contain;
+    background: var(--sr-tint);
+}
+.portal-attention {
+    background: var(--sr-paper);
+    border: 1px solid var(--sr-border);
+    border-radius: .85rem;
+    padding: 1rem;
+}
+.portal-collection-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.portal-collection-facts > div { border-radius: .85rem; background: var(--sr-paper); padding: .8rem; }
+.portal-collection-facts :is(dt, small) { color: var(--sr-muted); font-size: .8rem; }
+.portal-collection-facts dd { font-size: 1.35rem; font-weight: 720; margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 1279.98px) {
+    .portal-metrics-landlord { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 991.98px) {
+    .portal-tenant-grid, .portal-landlord-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 767.98px) {
+    .rental-portal .portal-main { padding-block-start: 1.1rem !important; }
+    .rental-portal .tenant-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .rental-portal .tenant-nav-link { flex-direction: column; padding: .5rem .3rem; gap: .2rem; font-size: .76rem; line-height: 1.25; }
+    .portal-hero::after { inset-inline-start: 30%; opacity: .42; background-size: cover, auto 145%; }
+    .portal-hero { min-height: 170px; }
+    .portal-metrics { gap: .55rem; }
+    .portal-metric { padding: .75rem; }
+    .portal-metric-arrow { display: none; }
+}
+@media (max-width: 575.98px) {
+    .portal-hero { padding: 1.35rem; }
+    .portal-hero-tenant { min-height: 145px; margin-bottom: .9rem; }
+    .portal-metrics-tenant { margin-bottom: 1rem; }
+    .portal-metrics-tenant .portal-metric { padding: .6rem; }
+    .portal-metrics-tenant .portal-metric-value { font-size: 1.02rem; }
+    .portal-metric { align-items: flex-start; flex-direction: column; gap: .45rem; }
+    .portal-metric-label { font-size: .75rem; }
+    .portal-icon { flex-basis: auto; width: 1.85rem; height: 1.85rem; border-radius: .55rem; }
+    .portal-icon .admin-icon { width: 16px; height: 16px; }
+    .portal-collection-facts { gap: .5rem; }
+}
+@media (max-width: 767.98px) {
+    .rental-portal :is(.landlord-app-table, .landlord-tenancy-table) tr { border-color: var(--sr-border); }
+}
+

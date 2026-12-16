@@ -1,0 +1,2 @@
+@props(['label', 'value', 'icon' => 'dashboard', 'hint' => null, 'href' => null])
+<section class="admin-card dashboard-kpi"><div class="dashboard-kpi-top"><h2>@if($href)<a href="{{ $href }}">{{ $label }}</a>@else{{ $label }}@endif</h2><span class="dashboard-kpi-icon"><x-admin.icon :name="$icon"/></span></div><strong class="dashboard-kpi-value">{{ $value }}</strong>@if($hint)<p>{{ $hint }}</p>@endif</section>

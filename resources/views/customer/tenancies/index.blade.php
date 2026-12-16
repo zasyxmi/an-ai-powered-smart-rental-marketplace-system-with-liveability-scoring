@@ -1,0 +1,26 @@
+@extends('layouts.app')
+@section('title','My Tenancy and Rental Bills')
+@section('content')
+<h1 class="h3">My Tenancy and Rental Bills</h1>
+<p class="text-secondary">Choose your rental to view monthly bills, pay rent or open your agreement.</p>
+<div class="row g-3 mb-3">
+@foreach(['Total tenancies'=>$counts->sum(),'Active tenancies'=>$counts['active'] ?? 0,'Awaiting acceptance'=>$counts['awaiting_acceptance'] ?? 0] as $label=>$value)
+<div class="col-md-4"><div class="card card-body"><span>{{ $label }}</span><strong class="h4">{{ $value }}</strong></div></div>
+@endforeach
+</div>
+<div class="property-panel mb-3" id="rental-bills"><h2 class="h5">Rental Bills</h2><p class="text-secondary">Currently due: MYR {{ $summary['outstanding'] }}. Upcoming eligible bills can also be paid early.</p><details class="mb-3"><summary>Rental summary (MYR)</summary><dl class="row mt-3"><dt class="col-sm-6">Active contractual monthly rental</dt><dd class="col-sm-6">{{ $summary['monthly'] }}</dd><dt class="col-sm-6">Future-start monthly commitments included above</dt><dd class="col-sm-6">{{ $summary['future_monthly'] }}</dd><dt class="col-sm-6">Currently outstanding payable bills</dt><dd class="col-sm-6">{{ $summary['outstanding'] }}</dd><dt class="col-sm-6">Upcoming future bill obligations</dt><dd class="col-sm-6">{{ $summary['upcoming'] }}</dd><dt class="col-sm-6">Confirmed allocated rental payments</dt><dd class="col-sm-6">{{ $summary['confirmed'] }}</dd></dl><p class="small text-secondary">Upcoming bills are separate from currently due rent. The full contract amount is not payable upfront.</p></details>
+@if($ignored)<p class="small text-warning">{{ $ignored }} stored paid record(s) could not be verified and matched to a monthly bill; they are excluded from confirmed rental payments.</p>@endif
+@if($next)<a class="btn btn-sm btn-outline-primary" href="{{ route('tenant.bills.show',['tenancy'=>$next['bill']->rental_id,'bill'=>$next['bill']->id]) }}">Next eligible unpaid bill: MYR {{ $next['remaining'] }} ({{ $next['bill']->due_date->toDateString() }})</a>@else<p>No currently eligible unpaid rental bill.</p>@endif
+@if($upcoming)<p class="small mt-2">Next upcoming bill: <a href="{{ route('tenant.bills.show',['tenancy'=>$upcoming['bill']->rental_id,'bill'=>$upcoming['bill']->id]) }}">{{ $upcoming['bill']->due_date->toDateString() }} - MYR {{ $upcoming['remaining'] }}</a> (early payment is available when eligible).</p>@endif
+</div>
+<form class="d-flex gap-2 align-items-center mb-3" method="GET" action="{{ route('tenant.tenancies.index') }}"><label for="status">Status</label><select class="form-select w-auto" id="status" name="status"><option value="">All tenancies</option>@foreach(['active','awaiting_acceptance','declined','completed','terminated','cancelled','pending','pending_payment'] as $status)<option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ ucwords(str_replace('_',' ',$status)) }}</option>@endforeach</select><button class="btn btn-primary">Filter</button><a class="btn btn-link" href="{{ route('tenant.tenancies.index') }}">Clear Filters</a></form>
+<div class="row g-3">@forelse($tenancies as $tenancy)<div class="col-lg-6"><article class="card card-body h-100">
+<img class="rounded mb-2" style="height:140px;object-fit:cover" src="{{ $tenancy->property->images->first()?->displayUrl() ?? asset('images/development/room.svg') }}" alt="Property thumbnail" loading="lazy">
+<h2 class="h5">{{ $tenancy->agreement_snapshot['property']['title'] ?? $tenancy->property->title }}</h2><p class="small">{{ $tenancy->agreement_snapshot['property']['address'] ?? $tenancy->property->address }}</p><p class="small">Tenancy #{{ $tenancy->id }} | Landlord: {{ $tenancy->agreement_snapshot['landlord']['name'] ?? $tenancy->landlord?->name ?? 'Not recorded' }} | {{ $tenancy->occupied_slots }} occupants</p>
+<p>{{ $tenancy->currency ?? 'MYR' }} {{ $tenancy->agreement_snapshot['terms']['monthly_rent'] ?? $tenancy->monthly_rent }} / month (final agreed amount)</p>
+@include('properties._tenancy-pricing',['pricingTerms'=>$tenancy->agreement_snapshot['pricing'] ?? $tenancy->pricing_snapshot])
+<p class="small">{{ $tenancy->start_date?->toDateString() ?? 'Not recorded' }} to {{ $tenancy->end_date?->toDateString() ?? 'Not recorded' }} | {{ $tenancy->duration_months ?? 'Unspecified' }} months</p><p><span class="badge text-bg-secondary">{{ ucwords(str_replace('_',' ',$tenancy->status)) }}</span> | {{ $tenancy->customer_accepted_at ? 'Agreement accepted' : 'Agreement not accepted' }}</p>
+<div class="d-flex flex-wrap gap-2 mt-auto"><a class="btn btn-primary" href="{{ route('tenant.tenancies.show',$tenancy) }}">View Tenancy</a>@if($tenancy->agreement_snapshot || $tenancy->status === 'awaiting_acceptance')<a class="btn btn-outline-secondary" href="{{ route('agreements.show',$tenancy) }}">{{ $tenancy->status === 'awaiting_acceptance' ? 'Review Agreement' : 'View Tenancy Agreement' }}</a>@endif</div>
+</article></div>@empty<div class="col-12"><div class="alert alert-info">No tenancies match this selection. Accepted or proposed tenancy records will appear here. <a href="{{ route('tenant.applications.index') }}">My Applications</a></div></div>@endforelse</div>
+<div class="mt-3">{{ $tenancies->links('pagination::bootstrap-5') }}</div>
+@endsection

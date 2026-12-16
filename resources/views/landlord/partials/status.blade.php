@@ -1,0 +1,1 @@
+<span class="badge text-bg-{{ match($status){'active','approved'=>'success','pending','awaiting_acceptance'=>'warning','rejected','declined'=>'danger',default=>'secondary'} }}">{{ ucwords(str_replace('_',' ',$status)) }}</span>

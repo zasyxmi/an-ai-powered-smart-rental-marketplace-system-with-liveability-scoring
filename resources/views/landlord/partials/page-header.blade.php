@@ -1,0 +1,1 @@
+<header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"><div><h1 class="h2">{{ $heading }}</h1>@if(!empty($description))<p class="text-secondary mb-0">{{ $description }}</p>@endif</div>@if(!empty($actionUrl))<a class="btn btn-primary" href="{{ $actionUrl }}">{{ $actionLabel }}</a>@endif</header>
