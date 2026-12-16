@@ -1,0 +1,95 @@
+.admin-workspace .admin-dashboard{min-width:0}
+.admin-dashboard .admin-page-header{align-items:flex-end;margin-bottom:12px}
+.admin-dashboard .admin-page-header h1{font-size:clamp(1.4rem,2.1vw,1.85rem);letter-spacing:-.025em}
+.admin-dashboard .admin-page-header p{font-size:.85rem}
+.admin-dashboard .dashboard-filter{min-width:230px}
+.admin-dashboard .dashboard-filter>label{display:block;font-size:.72rem;font-weight:600;color:var(--sr-muted);margin-bottom:6px}
+.admin-dashboard .dashboard-filter>div{display:flex;gap:8px}
+.admin-dashboard .dashboard-filter .form-select{font-size:.85rem;min-width:0}
+.admin-dashboard .dashboard-snapshot{font-size:.73rem;color:var(--sr-muted);margin:0 0 18px}
+.admin-dashboard .dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.admin-dashboard .dashboard-kpi{display:flex;flex-direction:column;gap:12px;padding:20px;min-height:150px}
+.admin-dashboard .dashboard-kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.admin-dashboard .dashboard-kpi h2{font-size:.78rem;font-weight:500;color:var(--sr-muted);margin:0}
+.admin-dashboard .dashboard-kpi-icon{display:grid;place-items:center;width:32px;height:32px;background:var(--sr-tint);border-radius:8px;color:var(--sr-primary);flex-shrink:0}
+.admin-dashboard .dashboard-kpi-value{font-size:clamp(1.6rem,2.5vw,2.1rem);font-weight:650;line-height:1.15;overflow-wrap:anywhere}
+.admin-dashboard .dashboard-kpi p{font-size:.7rem;color:var(--sr-muted);margin:0;margin-top:auto}
+.admin-dashboard .dashboard-section{margin-top:28px}
+.admin-dashboard .dashboard-section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.admin-dashboard .dashboard-section-heading h2,.admin-dashboard .dashboard-card-heading h2,.admin-dashboard .dashboard-card-heading h3{font-size:1rem;font-weight:600;margin:0}
+.admin-dashboard .dashboard-section-heading>span,.admin-dashboard .dashboard-card-heading p{font-size:.75rem;color:var(--sr-muted)}
+.admin-dashboard .dashboard-card-heading{margin-bottom:18px}
+.admin-dashboard .dashboard-card-heading p{margin:6px 0 0}
+.admin-dashboard .dashboard-activity-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.admin-dashboard .dashboard-activity-grid>*{min-width:0}
+.admin-dashboard .dashboard-chart-scroll{max-height:320px;overflow:auto;min-width:0;min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid var(--sr-border);border-radius:8px}
+.admin-dashboard .dashboard-chart-scroll thead th{position:sticky;top:0;background:var(--sr-paper);z-index:1;box-shadow:0 1px 0 var(--sr-border)}
+.admin-dashboard .dashboard-chart-scroll table{margin-bottom:0}
+.admin-dashboard .dashboard-chart-scroll table{font-size:.78rem}
+.admin-dashboard .dashboard-chart-scroll th,.admin-dashboard .dashboard-chart-scroll td{padding:.85rem .5rem}
+.admin-dashboard .dashboard-chart-scroll caption{font-size:.7rem}
+.admin-dashboard .dashboard-disclosure{font-size:.75rem;color:var(--sr-muted);margin-bottom:20px}
+.admin-dashboard .dashboard-financial-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.admin-dashboard .dashboard-financial-grid>div{min-width:0}
+.admin-dashboard .dashboard-financial-grid h3{font-size:.75rem;color:var(--sr-muted);font-weight:500;min-height:2.5em;margin:0 0 8px}
+.admin-dashboard .dashboard-financial-grid strong{display:block;font-size:clamp(1.05rem,1.5vw,1.4rem);font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.admin-dashboard .dashboard-financial-note{font-size:.72rem;color:var(--sr-muted);margin:22px 0 0}
+.admin-dashboard .dashboard-support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.admin-dashboard .admin-facts{font-size:.82rem;gap:11px;margin-bottom:0}
+.admin-dashboard .dashboard-occupancy-total{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.admin-dashboard .dashboard-occupancy-total strong{font-size:1.8rem;font-weight:600}
+.admin-dashboard .dashboard-occupancy-total span{font-size:.8rem;color:var(--sr-muted)}
+.admin-dashboard .dashboard-attention li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--sr-border);font-size:.85rem}
+.admin-dashboard .dashboard-attention li:last-child{border-bottom:0}
+.admin-dashboard .dashboard-attention strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.admin-dashboard .dashboard-count--critical{color:var(--sr-danger-ink)}
+.admin-dashboard .dashboard-count--pending{color:var(--sr-warning-ink)}
+.admin-dashboard .dashboard-recent li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--sr-border);font-size:.82rem}
+.admin-dashboard .dashboard-recent li:last-child{border-bottom:0;padding-bottom:0}
+.admin-dashboard .dashboard-event-icon{color:var(--sr-muted);flex-shrink:0}
+.admin-dashboard .dashboard-event-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.admin-dashboard .dashboard-recent time{font-size:.74rem;color:var(--sr-muted)}
+@media(max-width:1199.98px){.admin-dashboard .dashboard-kpis,.admin-dashboard .dashboard-financial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-dashboard .dashboard-activity-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767.98px){.admin-dashboard .admin-page-header{align-items:stretch}.admin-dashboard .admin-page-header>div{width:100%}.admin-dashboard .dashboard-filter{min-width:0}.admin-dashboard .dashboard-support-grid{grid-template-columns:minmax(0,1fr)}.admin-dashboard .dashboard-kpis{gap:12px}.admin-dashboard .dashboard-kpi{min-height:130px;padding:16px}.admin-dashboard .dashboard-recent li{flex-wrap:wrap}.admin-dashboard .dashboard-recent time{margin-left:34px}}
+@media(max-width:359.98px){.admin-dashboard .dashboard-kpis,.admin-dashboard .dashboard-financial-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Nonfinancial chart fallbacks: scoped, accessible and independent of a chart library. */
+.admin-dashboard .dashboard-chart-stack{display:grid;gap:20px;min-width:0;align-content:start}
+.admin-dashboard .dashboard-chart-breakdown{display:grid;gap:16px}
+.admin-dashboard .dashboard-chart-label{display:flex;justify-content:space-between;gap:12px;font-size:.82rem;margin-bottom:7px;overflow-wrap:anywhere}
+.admin-dashboard .dashboard-chart-label strong{font-variant-numeric:tabular-nums;flex-shrink:0}
+.admin-dashboard .dashboard-chart-label small{font-size:.74rem;font-weight:400;color:var(--sr-muted)}
+.admin-dashboard .dashboard-chart-track{height:8px;background:var(--sr-tint);border-radius:4px}
+.admin-dashboard .dashboard-chart-track span{display:block;height:100%;border-radius:4px}
+.admin-dashboard .dashboard-chart-empty{padding:28px 12px;margin:0;color:var(--sr-muted);font-size:.85rem;text-align:center;background:var(--sr-paper);border-radius:8px}
+.admin-dashboard .dashboard-registration-table{table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}
+.admin-dashboard .dashboard-registration-table td{text-align:right}
+.admin-dashboard .dashboard-registration-table th:not(:first-child){text-align:right}
+.admin-dashboard .dashboard-financial-history{margin-top:20px;font-size:.8rem}
+.admin-dashboard .dashboard-financial-history summary{padding:12px 0;cursor:pointer;font-weight:600;min-height:44px}
+.admin-dashboard .dashboard-financial-history[open] summary{margin-bottom:8px}
+.admin-dashboard .dashboard-trend{align-self:start}
+.admin-dashboard .dashboard-financial-chart{position:relative;height:280px;min-width:0}
+.admin-dashboard .dashboard-financial-chart canvas{max-width:100%}
+.admin-dashboard .dashboard-financial-grid small{display:block;font-size:.72rem;color:var(--sr-muted);margin-top:6px}
+@media(max-width:767.98px){.admin-dashboard .dashboard-financial-chart{height:240px}}
+
+.admin-dashboard .dashboard-filter .form-select,
+.admin-dashboard .dashboard-filter .btn{min-height:44px}
+.admin-dashboard .dashboard-filter :focus-visible,
+.admin-dashboard summary:focus-visible,
+.admin-dashboard .dashboard-chart-scroll:focus-visible{outline:2px solid var(--sr-primary);outline-offset:2px}
+.admin-dashboard .dashboard-attention li>span{min-width:0;overflow-wrap:anywhere}
+.admin-dashboard .dashboard-attention strong{font-size:clamp(1rem,2vw,1.35rem);overflow-wrap:anywhere;text-align:right}
+.admin-dashboard .dashboard-attempt-history{margin-top:16px;padding-top:16px;border-top:1px solid var(--sr-border)}
+.admin-dashboard .dashboard-attempt-history h3{font-size:.85rem;margin:0}
+.admin-dashboard .dashboard-attempt-history .admin-facts{margin-top:10px}
+.admin-dashboard .dashboard-attempt-history .dashboard-financial-note{margin-top:10px}
+.admin-dashboard .dashboard-registration-table :is(th,td){overflow-wrap:anywhere}
+.admin-dashboard :is(.dashboard-card-heading p,.dashboard-snapshot,.dashboard-financial-note,.dashboard-section-heading>span,.dashboard-recent time){color:var(--sr-muted)}
+@media(max-width:479.98px){
+    .admin-dashboard .dashboard-financial-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+    .admin-dashboard .dashboard-financial-grid h3{min-height:0}
+    .admin-dashboard .dashboard-recent li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 10px}
+    .admin-dashboard .dashboard-recent time{grid-column:2;margin-left:0}
+}

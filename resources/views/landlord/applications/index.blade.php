@@ -1,0 +1,15 @@
+@extends('layouts.app')
+@section('title', 'Rental Applications')
+@section('content')
+@include('landlord.partials.page-header', ['heading'=>'Rental Applications','description'=>'Review applicants and make informed rental decisions.'])
+<div class="row g-3 mb-4">@foreach(['total'=>'Total Applications','pending'=>'Pending Applications','approved'=>'Approved Applications','rejected'=>'Rejected Applications'] as $key=>$label)<div class="col-6 col-lg-3"><div class="card card-body"><span>{{ $label }}</span><strong class="h4">{{ $key === 'total' ? $total : ($counts[$key] ?? 0) }}</strong></div></div>@endforeach</div>
+<p><a class="btn btn-outline-primary" href="{{ route('landlord.applications.index', ['status'=>'pending']) }}">Review pending applications ({{ $counts['pending'] ?? 0 }})</a></p><form class="row g-2 mb-3 landlord-filter" method="GET" action="{{ route('landlord.applications.index') }}">
+<div class="col-md-4"><label class="form-label" for="status">Status</label><select class="form-select" name="status" id="status"><option value="">All statuses</option>@foreach(['pending','approved','rejected'] as $status)<option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ ucfirst($status) }}</option>@endforeach</select></div>
+<div class="col-md-5"><label class="form-label" for="property_id">Property</label><select class="form-select" name="property_id" id="property_id"><option value="">All properties</option>@foreach($properties as $property)<option value="{{ $property->id }}" @selected(($filters['property_id'] ?? '') == $property->id)>{{ $property->title }}</option>@endforeach</select></div>
+<div class="col-md-3 align-self-end"><button class="btn btn-primary">Filter</button><a class="btn btn-link" href="{{ route('landlord.applications.index') }}">Clear Filters</a></div></form>
+<div class="table-responsive"><table class="table align-middle landlord-app-table"><thead><tr><th>Customer</th><th>Property</th><th>Status</th><th>Submitted</th><th>Details</th></tr></thead><tbody>
+@forelse($applications as $application)<tr><td><x-avatar :user="$application->tenantProfile->user" :size="32" class="me-2"/>{{ $application->tenantProfile->user->name }}</td><td><img class="rounded me-2" width="56" height="42" style="object-fit:cover" src="{{ $application->property->images->first()?->displayUrl() ?? asset('images/development/room.svg') }}" alt="Rental property" loading="lazy">{{ $application->property->title }}<small class="d-block text-secondary">{{ $application->requested_slots }} occupant(s) · {{ $application->duration_months }} months · Move-in {{ $application->move_in_date->format('d M Y') }}</small></td><td>@include('landlord.partials.status',['status'=>$application->status])</td><td>{{ ($application->submitted_at ?? $application->created_at)?->format('d M Y H:i') }}</td><td><a class="btn btn-outline-primary btn-sm" href="{{ route('landlord.applications.show',$application) }}">View Application</a></td></tr>@empty<tr><td colspan="5">No rental applications found.</td></tr>@endforelse
+</tbody></table></div>{{ $applications->links('pagination::bootstrap-5') }}
+@endsection
+
+

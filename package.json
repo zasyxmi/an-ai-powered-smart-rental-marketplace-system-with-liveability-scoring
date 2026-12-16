@@ -1,0 +1,26 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test:maps": "node --test tests/Unit/property-location.test.js",
+        "build": "vite build",
+        "build:admin-financial": "vite build --config vite.admin-financial.config.js",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "concurrently": "^10.0.3",
+        "laravel-echo": "^2.6.3",
+        "laravel-vite-plugin": "^3.1",
+        "pusher-js": "^8.6.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^8.0.0"
+    },
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "chart.js": "^4.6.2"
+    }
+}
