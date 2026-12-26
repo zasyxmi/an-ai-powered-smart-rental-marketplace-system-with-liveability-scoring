@@ -13,6 +13,14 @@
         <div class="list-group mb-3" data-location-results aria-label="Choose an address result"></div>
     @else
         <p class="small-muted">Saved landlord-provided location. The marker cannot be moved here; location accuracy has not been independently verified.</p>
+        @if (is_numeric($property->latitude) && is_numeric($property->longitude)
+            && abs($property->latitude) <= 90 && abs($property->longitude) <= 180)
+            <a class="btn btn-primary mb-3"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination={{ $property->latitude }}%2C{{ $property->longitude }}&amp;dir_action=navigate"
+                target="_blank" rel="noopener noreferrer">
+                Get Directions <span class="visually-hidden">in Google Maps (opens in a new tab)</span>
+            </a>
+        @endif
     @endif
     <div class="alert alert-secondary small" data-location-status role="status" aria-live="polite">{{ config('google-maps.browser_key') ? 'Loading location map…' : 'Map unavailable: Google Maps is not configured.' }} @if($editable)You can enter the address and coordinates manually below.@endif</div>
     <div class="rounded border" data-location-canvas style="height: 320px; width: 100%;" hidden aria-label="Property location map"></div>
