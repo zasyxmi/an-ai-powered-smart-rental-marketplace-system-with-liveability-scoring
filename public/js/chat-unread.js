@@ -41,8 +41,14 @@ export function mountUnread(root, { doc = document, win = window, fetcher = fetc
     function schedule() { if (alive && !timer) timer = setTimeout(() => { timer = null; refresh(); }, 200); }
     const visible = () => { if (doc.visibilityState === 'visible') schedule(); };
     const name = `chat.user.${root.dataset.userId}`;
+    let autoSyncTimer;
     const api = {
         refresh,
+        startAutoSync() {
+            if (autoSyncTimer || !alive) return;
+            autoSyncTimer = win.setInterval(visible, 10000);
+            refresh();
+        },
         attachRealtime(createEcho) {
             if (echo || !alive) return;
             echo = createEcho();
@@ -52,6 +58,7 @@ export function mountUnread(root, { doc = document, win = window, fetcher = fetc
         },
         destroy() {
             alive = false;
+            win.clearInterval(autoSyncTimer);
             abort.abort();
             clearTimeout(timer);
             channel?.stopListening('.chat.unread.changed.v1');

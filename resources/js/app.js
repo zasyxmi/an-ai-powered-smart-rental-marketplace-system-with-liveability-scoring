@@ -18,8 +18,8 @@ function startChatRealtime() {
     const port = Number(import.meta.env.VITE_REVERB_PORT || (scheme === 'https' ? 443 : 8080));
     if (!key || !host || !['http', 'https'].includes(scheme) || !Number.isInteger(port) || port < 1 || port > 65535
         || (location.protocol === 'https:' && scheme !== 'https')) {
-        chat?.unavailable();
-        unread?.refresh();
+        chat?.startAutoSync();
+        unread?.startAutoSync();
         return;
     }
     const connect = () => sharedEcho ??= new Echo({ broadcaster: 'reverb', Pusher, key, wsHost: host, wsPort: port, wssPort: port,

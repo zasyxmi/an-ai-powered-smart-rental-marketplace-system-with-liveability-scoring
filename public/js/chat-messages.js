@@ -250,8 +250,9 @@ export function mountChat(root, { fetcher = globalThis.fetch?.bind(globalThis), 
         if (!validMessage(message, context)) throw new Error('Invalid history data. Refresh latest messages.');
         receive(message);
     }, applyState);
+    let autoSyncTimer;
     async function sync() {
-        if (!alive || !accessAllowed) return;
+        if (!alive || !accessAllowed || syncButton.disabled) return;
         syncButton.disabled = true;
         syncError.textContent = '';
         try {
@@ -289,6 +290,15 @@ export function mountChat(root, { fetcher = globalThis.fetch?.bind(globalThis), 
     }
     const api = {
         receive, sync, applyRead,
+        startAutoSync() {
+            if (autoSyncTimer || !alive || !accessAllowed) return;
+            setConnection('Automatic updates');
+            autoSyncTimer = win.setInterval(() => {
+                if (!accessAllowed) win.clearInterval(autoSyncTimer);
+                else if (doc.visibilityState === 'visible') sync();
+            }, 2000);
+            sync();
+        },
         unavailable: () => setConnection('Live updates unavailable'),
         attachRealtime(createEcho) {
             if (echo || !alive || !accessAllowed) return;
@@ -318,6 +328,7 @@ export function mountChat(root, { fetcher = globalThis.fetch?.bind(globalThis), 
         destroy() {
             if (!alive) return;
             alive = false;
+            win.clearInterval(autoSyncTimer);
             recovery.stop();
             readTracker?.destroy();
             input?.removeEventListener('input', resizeInput); input?.removeEventListener('keydown', inputKey); jump?.removeEventListener('click', jumpLatest);
