@@ -11,6 +11,8 @@ use App\Services\PropertyViewTracker;
 use App\Services\RentalPricingService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PublicPropertyController extends Controller
@@ -76,8 +78,19 @@ class PublicPropertyController extends Controller
         return view('properties.show', compact('property', 'filters', 'matchResult', 'liveability', 'latestApplication', 'hasActiveApplication'));
     }
 
-    public function apply(Property $property): View
+    public function apply(Request $request, Property $property): View|RedirectResponse
     {
+        if ($property->status === 'full' && ! $property->isModerationHidden()) {
+            $application = $request->user()->tenantProfile?->rentalApplications()
+                ->where('property_id', $property->id)
+                ->where('status', 'approved')
+                ->latest('id')->first();
+
+            if ($application) {
+                return redirect()->route('tenant.applications.show', $application);
+            }
+        }
+
         $property = Property::publiclyListed()->whereKey($property->id)->firstOrFail();
 
         return view('properties.apply', compact('property'));

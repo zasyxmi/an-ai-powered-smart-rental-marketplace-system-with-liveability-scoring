@@ -18,7 +18,7 @@ class RentalApplicationController extends Controller
 {
     public function store(StoreRentalApplicationRequest $request, Property $property): RedirectResponse
     {
-        DB::transaction(function () use ($request, $property): void {
+        $application = DB::transaction(function () use ($request, $property): RentalApplication {
             $customer = User::whereKey($request->user()->id)->lockForUpdate()->firstOrFail();
             abort_unless($customer->role === 'tenant' && $customer->account_status === 'active' && $customer->hasVerifiedEmail(), 403);
             $listing = Property::whereKey($property->id)->lockForUpdate()->firstOrFail();
@@ -52,8 +52,10 @@ class RentalApplicationController extends Controller
             $application->save();
             app(ApplicationConversationService::class)->openForSubmission($application, $listing);
             app(RentalApplicationNotificationService::class)->afterCommit($application->id, 'submitted');
+
+            return $application;
         }, 3);
 
-        return redirect()->route('properties.apply', $property)->with('success', 'Your rental application was submitted successfully and is pending review.');
+        return redirect()->route('tenant.applications.show', $application)->with('status', 'Your rental application was submitted successfully.');
     }
 }
